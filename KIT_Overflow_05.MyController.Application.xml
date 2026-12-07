@@ -8,9 +8,42 @@
   <TypeList>
     <TypeSimple name="T_BOOL" size="1" swapsize="0" typeclass="Bool" iecname="BOOL" />
     <TypeSimple name="T_DWORD" size="4" swapsize="4" typeclass="DWord" iecname="DWORD" />
+    <TypeSimple name="T_WORD" size="2" swapsize="2" typeclass="Word" iecname="WORD" />
+    <TypeUserDef name="T_ST_GD10" size="16" nativesize="16" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_GD10">
+      <UserDefElement iecname="wStatus1" type="T_WORD" byteoffset="0" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="wStatus2" type="T_WORD" byteoffset="2" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="wFaultCode" type="T_WORD" byteoffset="4" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xCommOK" type="T_BOOL" byteoffset="6" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xReady" type="T_BOOL" byteoffset="7" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xRunning" type="T_BOOL" byteoffset="8" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xStopped" type="T_BOOL" byteoffset="9" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xForward" type="T_BOOL" byteoffset="10" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xReverse" type="T_BOOL" byteoffset="11" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xFault" type="T_BOOL" byteoffset="12" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xCommFault" type="T_BOOL" byteoffset="13" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xPowerReady" type="T_BOOL" byteoffset="14" vartype="VAR" access="ReadWrite" />
+      <UserDefElement iecname="xOverloadWarn" type="T_BOOL" byteoffset="15" vartype="VAR" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeSimple name="T_REFERENCE_TO_ST_GD10_REF" size="16" swapsize="0" typeclass="Reference" iecname="REFERENCE TO ST_GD10_REF" basetype="T_ST_GD10" />
+    <TypeUserDef name="T_FB_GD10" size="20" nativesize="8" typeclass="Userdef" pouclass="FUNCTION_BLOCK" iecname="FB_GD10">
+      <UserDefElement iecname="VFD" type="T_ST_GD10" byteoffset="4" vartype="VAR_IN_OUT" access="ReadWrite" />
+    </TypeUserDef>
+    <TypeArray name="T_ARRAY__1__20__OF_FB_GD10" size="400" nativesize="160" typeclass="Array" iecname="ARRAY [1..20] OF FB_GD10" basetype="T_FB_GD10">
+      <ArrayDim minrange="1" maxrange="20" />
+    </TypeArray>
   </TypeList>
   <NodeList>
     <Node name="Application">
+      <Node name="GVL_Modbus">
+        <Node name="xAllVFD_Ready" type="T_BOOL" access="ReadWrite">
+          <Comment> Загальні стани</Comment>
+        </Node>
+        <Node name="xAnyVFD_CommFault" type="T_BOOL" access="ReadWrite" />
+        <Node name="xAnyVFD_Fault" type="T_BOOL" access="ReadWrite" />
+      </Node>
+      <Node name="PRG_Modbus">
+        <Node name="afbVFD" type="T_ARRAY__1__20__OF_FB_GD10" access="ReadWrite" />
+      </Node>
       <Node name="SR_Main">
         <Node name="dwEncoderFault" type="T_DWORD" access="ReadWrite">
           <Comment>-------------------------------------------------------------------------
@@ -20,26 +53,6 @@
 -------------------------------------------------------------------------</Comment>
         </Node>
         <Node name="dwZoneReady" type="T_DWORD" access="ReadWrite" />
-        <Node name="qAlarm01" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm02" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm03" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm04" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm05" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm06" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm07" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm08" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm09" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm10" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm11" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm12" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm13" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm14" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm15" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm16" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm17" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm18" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm19" type="T_BOOL" access="ReadWrite" />
-        <Node name="qAlarm20" type="T_BOOL" access="ReadWrite" />
         <Node name="qMotor01" type="T_BOOL" access="ReadWrite">
           <Comment>-------------------------------------------------------------------------
  Фізичні виходи двигунів (призначити в I/O Mapping)
@@ -72,6 +85,10 @@
           <Comment> Overflow готовий прийняти одну наступну посилку від сортера.</Comment>
         </Node>
         <Node name="xAnyEncoderFault" type="T_BOOL" access="ReadWrite" />
+        <Node name="xLiftReady" type="T_BOOL" access="ReadWrite">
+          <Comment> Ліфт готовий до роботи.
+ Для автоматичної роботи всього Overflow повинен бути TRUE.</Comment>
+        </Node>
         <Node name="xLineRun" type="T_BOOL" access="ReadWrite">
           <Comment>-------------------------------------------------------------------------
  Загальна команда роботи Overflow та індивідуальні ручні режими
