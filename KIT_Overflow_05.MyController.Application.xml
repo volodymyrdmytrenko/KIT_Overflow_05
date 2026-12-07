@@ -25,10 +25,12 @@
       <UserDefElement iecname="xOverloadWarn" type="T_BOOL" byteoffset="15" vartype="VAR" access="ReadWrite" />
     </TypeUserDef>
     <TypeSimple name="T_REFERENCE_TO_ST_GD10_REF" size="16" swapsize="0" typeclass="Reference" iecname="REFERENCE TO ST_GD10_REF" basetype="T_ST_GD10" />
-    <TypeUserDef name="T_FB_GD10" size="20" nativesize="8" typeclass="Userdef" pouclass="FUNCTION_BLOCK" iecname="FB_GD10">
-      <UserDefElement iecname="VFD" type="T_ST_GD10" byteoffset="4" vartype="VAR_IN_OUT" access="ReadWrite" />
+    <TypeUserDef name="T_FB_GD10" size="25" nativesize="16" typeclass="Userdef" pouclass="FUNCTION_BLOCK" iecname="FB_GD10">
+      <UserDefElement iecname="xCommOK" type="T_BOOL" byteoffset="4" vartype="VAR_INPUT" access="ReadWrite" />
+      <UserDefElement iecname="VFD" type="T_ST_GD10" byteoffset="8" vartype="VAR_IN_OUT" access="ReadWrite" />
+      <UserDefElement iecname="xStatusValid" type="T_BOOL" byteoffset="24" vartype="VAR" access="ReadWrite" />
     </TypeUserDef>
-    <TypeArray name="T_ARRAY__1__20__OF_FB_GD10" size="400" nativesize="160" typeclass="Array" iecname="ARRAY [1..20] OF FB_GD10" basetype="T_FB_GD10">
+    <TypeArray name="T_ARRAY__1__20__OF_FB_GD10" size="500" nativesize="320" typeclass="Array" iecname="ARRAY [1..20] OF FB_GD10" basetype="T_FB_GD10">
       <ArrayDim minrange="1" maxrange="20" />
     </TypeArray>
   </TypeList>
@@ -42,7 +44,9 @@
         <Node name="xAnyVFD_Fault" type="T_BOOL" access="ReadWrite" />
       </Node>
       <Node name="PRG_Modbus">
-        <Node name="afbVFD" type="T_ARRAY__1__20__OF_FB_GD10" access="ReadWrite" />
+        <Node name="afbVFD" type="T_ARRAY__1__20__OF_FB_GD10" access="ReadWrite">
+          <Comment> Функціональні блоки обробки стану 20 частотних перетворювачів.</Comment>
+        </Node>
       </Node>
       <Node name="SR_Main">
         <Node name="dwEncoderFault" type="T_DWORD" access="ReadWrite">
@@ -78,6 +82,26 @@
         <Node name="qMotor19" type="T_BOOL" access="ReadWrite" />
         <Node name="qMotor20" type="T_BOOL" access="ReadWrite" />
         <Node name="qMotor21" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady01" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady02" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady03" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady04" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady05" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady06" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady07" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady08" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady09" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady10" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady11" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady12" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady13" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady14" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady15" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady16" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady17" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady18" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady19" type="T_BOOL" access="ReadWrite" />
+        <Node name="qNotReady20" type="T_BOOL" access="ReadWrite" />
         <Node name="qOverflowParcelReady" type="T_BOOL" access="ReadWrite">
           <Comment> На кінцевому рольгані Zone21 є посилка, готова до передачі в сортер.</Comment>
         </Node>
