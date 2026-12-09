@@ -30,8 +30,8 @@
       <UserDefElement iecname="VFD" type="T_ST_GD10" byteoffset="8" vartype="VAR_IN_OUT" access="ReadWrite" />
       <UserDefElement iecname="xStatusValid" type="T_BOOL" byteoffset="24" vartype="VAR" access="ReadWrite" />
     </TypeUserDef>
-    <TypeArray name="T_ARRAY__1__20__OF_FB_GD10" size="500" nativesize="320" typeclass="Array" iecname="ARRAY [1..20] OF FB_GD10" basetype="T_FB_GD10">
-      <ArrayDim minrange="1" maxrange="20" />
+    <TypeArray name="T_ARRAY__1__21__OF_FB_GD10" size="525" nativesize="336" typeclass="Array" iecname="ARRAY [1..21] OF FB_GD10" basetype="T_FB_GD10">
+      <ArrayDim minrange="1" maxrange="21" />
     </TypeArray>
   </TypeList>
   <NodeList>
@@ -44,7 +44,7 @@
         <Node name="xAnyVFD_Fault" type="T_BOOL" access="ReadWrite" />
       </Node>
       <Node name="PRG_Modbus">
-        <Node name="afbVFD" type="T_ARRAY__1__20__OF_FB_GD10" access="ReadWrite">
+        <Node name="afbVFD" type="T_ARRAY__1__21__OF_FB_GD10" access="ReadWrite">
           <Comment> Функціональні блоки обробки стану 20 частотних перетворювачів.</Comment>
         </Node>
       </Node>
