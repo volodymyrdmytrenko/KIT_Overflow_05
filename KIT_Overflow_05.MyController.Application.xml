@@ -9,6 +9,13 @@
     <TypeSimple name="T_BOOL" size="1" swapsize="0" typeclass="Bool" iecname="BOOL" />
     <TypeSimple name="T_DWORD" size="4" swapsize="4" typeclass="DWord" iecname="DWORD" />
     <TypeSimple name="T_WORD" size="2" swapsize="2" typeclass="Word" iecname="WORD" />
+    <TypeArray name="T_ARRAY__1__21__OF_BOOL" size="21" nativesize="21" typeclass="Array" iecname="ARRAY [1..21] OF BOOL" basetype="T_BOOL">
+      <ArrayDim minrange="1" maxrange="21" />
+    </TypeArray>
+    <TypeUserDef name="T_R_TRIG" size="8" nativesize="8" typeclass="Userdef" pouclass="FUNCTION_BLOCK" iecname="R_TRIG">
+      <UserDefElement iecname="CLK" type="T_BOOL" byteoffset="4" vartype="VAR_INPUT" access="ReadWrite" />
+      <UserDefElement iecname="Q" type="T_BOOL" byteoffset="5" vartype="VAR_OUTPUT" access="ReadWrite" />
+    </TypeUserDef>
     <TypeUserDef name="T_ST_GD10" size="16" nativesize="16" typeclass="Userdef" pouclass="STRUCTURE" iecname="ST_GD10">
       <UserDefElement iecname="wStatus1" type="T_WORD" byteoffset="0" vartype="VAR" access="ReadWrite" />
       <UserDefElement iecname="wStatus2" type="T_WORD" byteoffset="2" vartype="VAR" access="ReadWrite" />
@@ -24,6 +31,9 @@
       <UserDefElement iecname="xPowerReady" type="T_BOOL" byteoffset="14" vartype="VAR" access="ReadWrite" />
       <UserDefElement iecname="xOverloadWarn" type="T_BOOL" byteoffset="15" vartype="VAR" access="ReadWrite" />
     </TypeUserDef>
+    <TypeArray name="T_ARRAY__1__21__OF_ST_GD10" size="336" nativesize="336" typeclass="Array" iecname="ARRAY [1..21] OF ST_GD10" basetype="T_ST_GD10">
+      <ArrayDim minrange="1" maxrange="21" />
+    </TypeArray>
     <TypeSimple name="T_REFERENCE_TO_ST_GD10_REF" size="16" swapsize="0" typeclass="Reference" iecname="REFERENCE TO ST_GD10_REF" basetype="T_ST_GD10" />
     <TypeUserDef name="T_FB_GD10" size="25" nativesize="16" typeclass="Userdef" pouclass="FUNCTION_BLOCK" iecname="FB_GD10">
       <UserDefElement iecname="xCommOK" type="T_BOOL" byteoffset="4" vartype="VAR_INPUT" access="ReadWrite" />
@@ -37,6 +47,9 @@
   <NodeList>
     <Node name="Application">
       <Node name="GVL_Modbus">
+        <Node name="astVFD" type="T_ARRAY__1__21__OF_ST_GD10" access="ReadWrite">
+          <Comment> Масив частотних перетворювачів</Comment>
+        </Node>
         <Node name="xAllVFD_Ready" type="T_BOOL" access="ReadWrite">
           <Comment> Загальні стани</Comment>
         </Node>
@@ -47,6 +60,9 @@
         <Node name="afbVFD" type="T_ARRAY__1__21__OF_FB_GD10" access="ReadWrite">
           <Comment> Функціональні блоки обробки стану 20 частотних перетворювачів.</Comment>
         </Node>
+        <Node name="axCommOK" type="T_ARRAY__1__21__OF_BOOL" access="ReadWrite">
+          <Comment> Стан Modbus-зв'язку для кожного частотного перетворювача.</Comment>
+        </Node>
       </Node>
       <Node name="SR_Main">
         <Node name="dwEncoderFault" type="T_DWORD" access="ReadWrite">
@@ -56,7 +72,9 @@
  енкодера в цій версії.
 -------------------------------------------------------------------------</Comment>
         </Node>
+        <Node name="dwMotorOutput" type="T_DWORD" access="ReadWrite" />
         <Node name="dwZoneReady" type="T_DWORD" access="ReadWrite" />
+        <Node name="FootPedal21Trig" type="T_R_TRIG" access="ReadWrite" />
         <Node name="qMotor01" type="T_BOOL" access="ReadWrite">
           <Comment>-------------------------------------------------------------------------
  Фізичні виходи двигунів (призначити в I/O Mapping)
