@@ -63,6 +63,27 @@
         <Node name="axCommOK" type="T_ARRAY__1__21__OF_BOOL" access="ReadWrite">
           <Comment> Стан Modbus-зв'язку для кожного частотного перетворювача.</Comment>
         </Node>
+        <Node name="qVFD_ready_01" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_02" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_03" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_04" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_05" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_06" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_07" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_08" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_09" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_10" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_11" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_12" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_13" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_14" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_15" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_16" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_17" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_18" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_19" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_20" type="T_BOOL" access="ReadWrite" />
+        <Node name="qVFD_ready_lift" type="T_BOOL" access="ReadWrite" />
       </Node>
       <Node name="SR_Main">
         <Node name="dwEncoderFault" type="T_DWORD" access="ReadWrite">
@@ -75,6 +96,26 @@
         <Node name="dwMotorOutput" type="T_DWORD" access="ReadWrite" />
         <Node name="dwZoneReady" type="T_DWORD" access="ReadWrite" />
         <Node name="FootPedal21Trig" type="T_R_TRIG" access="ReadWrite" />
+        <Node name="qEncoderFault01" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault02" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault03" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault04" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault05" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault06" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault07" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault08" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault09" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault10" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault11" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault12" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault13" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault14" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault15" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault16" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault17" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault18" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault19" type="T_BOOL" access="ReadWrite" />
+        <Node name="qEncoderFault20" type="T_BOOL" access="ReadWrite" />
         <Node name="qMotor01" type="T_BOOL" access="ReadWrite">
           <Comment>-------------------------------------------------------------------------
  Фізичні виходи двигунів (призначити в I/O Mapping)
